@@ -5,6 +5,6 @@
     ./services
     ./niri
     ./fonts.nix
-    ./firefox.nix
+    ./brave.nix
   ];
 }

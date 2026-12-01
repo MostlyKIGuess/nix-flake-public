@@ -61,7 +61,7 @@
     sox
 
     # Development
-    chromium
+    brave
     rerun
     television
     python3Packages.jupytext

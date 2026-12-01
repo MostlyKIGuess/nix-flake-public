@@ -21,6 +21,8 @@ let
     "*.redditstatic.com"
     "redd.it"
     "*.redd.it"
+    "search.brave.com"
+    "*.search.brave.com"
     "ieeexplore.ieee.org"
     "steampowered.com"
     "store.steampowered.com"

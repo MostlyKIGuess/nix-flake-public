@@ -3,12 +3,13 @@
   programs.zed-editor = {
     enable = true;
     package = mostlyk-zed.packages.x86_64-linux.default;
+    extensions = [ "one-dark-darkened" ];
 
     userSettings = {
       theme = {
         mode = "dark";
         light = "Noctalia Light";
-        dark = "Noctalia Dark";
+        dark = "One Dark - Darkened";
       };
       icon_theme = {
         mode = "system";
