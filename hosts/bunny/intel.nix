@@ -17,6 +17,11 @@
 
   environment.variables.LIBVA_DRIVER_NAME = "iHD";
 
+  # With compression on xe, Mesa trims the unused tiles at the end of a buffer
+  # and packs the compression data right after, so small buffers are smaller
+  # than stride * height. niri rejects such buffers and disconnects the app
+  environment.sessionVariables.INTEL_DEBUG = "noccs";
+
   services.thermald.enable = true;
 
   environment.systemPackages = with pkgs; [

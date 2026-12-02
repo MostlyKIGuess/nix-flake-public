@@ -44,6 +44,7 @@
 
     # Productivity / notes
     obsidian
+    ente-auth
     sioyek
     loupe
     foliate
