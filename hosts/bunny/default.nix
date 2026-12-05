@@ -17,6 +17,8 @@
 
   boot.resumeDevice = "/dev/mapper/luks-7b86fea6-f837-47c3-a2f3-15ba444bbf69";
 
+  boot.zswap.enable = true;
+
   networking.networkmanager.connectionConfig = {
     "ipv4.dhcp-send-hostname" = false;
     "ipv6.dhcp-send-hostname" = false;
