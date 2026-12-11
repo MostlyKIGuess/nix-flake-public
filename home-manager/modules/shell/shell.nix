@@ -26,6 +26,8 @@
       init.defaultBranch = "main";
       core.editor = "nvim";
       core.whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
+      difftool.zed.cmd = ''zeditor --wait --diff "$LOCAL" "$REMOTE"'';
+      alias.zdiff = "difftool --dir-diff --no-symlinks --no-prompt --tool=zed";
     };
   };
 
