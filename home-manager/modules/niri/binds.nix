@@ -31,6 +31,9 @@ in
 
     "Alt+Space".action = toggle-overview;
 
+    # Draw on screen. Esc hides the drawing layer, F1 lists its keys.
+    "Mod+Z".action.spawn = [ "${pkgs.wayscriber}/bin/wayscriber" "--daemon-toggle" ];
+
     "Mod+M".action = maximize-column;
 
     "Mod+H".action = focus-monitor-left;

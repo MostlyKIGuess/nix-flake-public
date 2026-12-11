@@ -78,6 +78,7 @@ in
 
     spawn-at-startup = [
       { command = [ "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1" ]; }
+      { command = [ "${pkgs.wayscriber}/bin/wayscriber" "--daemon" ]; }
     ];
 
     screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
@@ -98,6 +99,10 @@ in
 
     debug = {
       honor-xdg-activation-with-invalid-serial = true;
+    } // lib.optionalAttrs (host == "bunny") {
+      # Suspected cause of hard freezes on the xe driver when a full-screen game
+      # moves in or out of direct scanout.
+      disable-direct-scanout = [ ];
     } // lib.optionalAttrs (host == "og") {
       # AMD iGPU, from hardware.nvidia.prime.amdgpuBusId. bunny has a single
       # Intel GPU, so niri picks the render node itself there.
