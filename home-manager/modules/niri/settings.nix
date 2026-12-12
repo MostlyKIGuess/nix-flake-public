@@ -68,7 +68,7 @@ in
     hotkey-overlay.skip-at-startup = true;
 
     environment = {
-      SSH_AUTH_SOCK = "/run/user/1000/keyring/ssh";
+      SSH_AUTH_SOCK = "/run/user/1000/ssh-agent";
       NIXOS_OZONE_WL = "1";
       XDG_CURRENT_DESKTOP = "niri";
       XDG_SESSION_DESKTOP = "niri";

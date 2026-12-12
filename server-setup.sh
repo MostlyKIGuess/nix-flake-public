@@ -152,8 +152,6 @@ validate_host() {
         fail "missing Powerlevel10k configuration under $dotfiles_root"
     [[ -f "$dotfiles_root/home-manager/modules/shell/.tmux.conf" ]] ||
         fail "missing managed tmux configuration under $dotfiles_root"
-    [[ -d "$dotfiles_root/home-manager/modules/shell/nvim" ]] ||
-        fail "missing managed Neovim configuration under $dotfiles_root"
 
     if (( sudoless_mode == 1 )); then
         # None of these can be installed without a package manager, and every
@@ -565,7 +563,6 @@ install_managed_configuration() {
     backup_and_link "$shell_directory/.zshrc" "$HOME/.zshrc"
     backup_and_link "$shell_directory/.p10k.zsh" "$HOME/.p10k.zsh"
     backup_and_link "$shell_directory/.tmux.conf" "$HOME/.tmux.conf"
-    backup_and_link "$shell_directory/nvim" "$HOME/.config/nvim"
 }
 
 validate_tmux_configuration() {
