@@ -25,6 +25,9 @@
 
   services.tailscale.extraSetFlags = [ "--hostname=bunny" ];
 
+  # local-ai (home-manager/modules/programs/local-ai) for the phone, reachable over Tailscale only.
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 4210 ];
+
   environment.shellAliases.rebuild = "nh os switch /home/mostlyk/.dotfiles -H bunny";
 
   system.stateVersion = "26.05";
