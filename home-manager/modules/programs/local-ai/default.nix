@@ -3,7 +3,14 @@ let
   python = pkgs.python3.withPackages (packages: with packages; [
     httpx
     openvino
-    openvino-genai
+    # nixpkgs builds openvino against pybind11 3.0 (pkgs/by-name/op/openvino/package.nix) but
+    # openvino-genai against the default 3.1, and the two cannot pass tensors to each other: images
+    # from the image pipelines and photos into the chat model abort. Building it against 3.0 too fixes both.
+    (openvino-genai.override {
+      openvino-genai-native = pkgs.openvino-genai.override {
+        python3Packages = packages // { pybind11 = packages.pybind11_3_0; };
+      };
+    })
     openvino-tokenizers
     pypdfium2
     pillow
@@ -16,6 +23,7 @@ let
       ./server.py
       ./sdxl.py
       ./transcribe.py
+      ./search.py
       ./index.html
       ./manifest.webmanifest
       ./icons
@@ -42,6 +50,8 @@ lib.mkIf (host == "bunny") {
         "LOCAL_AI_HOSTS=bunny:${port},100.112.109.101:${port},bunny.tail5933ee.ts.net:${port},bunny.tail5933ee.ts.net"
       ];
       Restart = "on-failure";
+      # A crash dump would hold whatever prompts and files were in memory.
+      LimitCORE = 0;
     };
   };
 }
