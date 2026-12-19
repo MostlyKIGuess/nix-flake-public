@@ -81,7 +81,7 @@
     nautilus
     xfce4-power-manager
     btop
-    nvtopPackages.full
+    nvtop
     sysstat
     lm_sensors
     ethtool

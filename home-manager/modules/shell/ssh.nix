@@ -29,20 +29,17 @@
         User = "krish.pandya";
         HostName = "phoenix.rrcx.tk";
         ForwardX11 = true;
-        ForwardAgent = true;
       };
       "orion" = {
         User = "krish.pandya";
         HostName = "orion.rrcx.tk";
         ForwardX11 = true;
-        ForwardAgent = true;
       };
 
       "phoenix-intoponav" = {
         User = "intoponav";
         HostName = "phoenix.rrcx.tk";
         ForwardX11 = true;
-        ForwardAgent = true;
       };
 
       "spectre.rrcx.tk" = {

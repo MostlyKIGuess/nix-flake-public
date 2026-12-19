@@ -48,12 +48,17 @@
       "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
+    # Nix remembers "this cache does not have that path" for an hour by default. With 0 it asks
+    # again every time, so a Zed build the CI just pushed to mostlyk.cachix.org is downloaded
+    # instead of compiled locally.
     narinfo-cache-negative-ttl = 0;
   };
 
   environment.shells = with pkgs; [ zsh ];
   users.defaultUserShell = pkgs.zsh;
   programs.zsh.enable = true;
+  # Home Manager's zshrc already runs compinit, so /etc/zshrc does not run it a second time.
+  programs.zsh.enableGlobalCompInit = false;
 
   programs.nix-ld = {
     enable = true;

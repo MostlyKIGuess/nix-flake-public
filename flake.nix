@@ -30,7 +30,7 @@
     };
   };
 
-  outputs = inputs @ { self, nixpkgs, home-manager, niri-flake, noctalia, mostlyk-zed, ... }:
+  outputs = inputs @ { self, nixpkgs, home-manager, niri-flake, noctalia, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -48,7 +48,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
-            home-manager.extraSpecialArgs = { inherit inputs mostlyk-zed host; };
+            home-manager.extraSpecialArgs = { inherit inputs host; };
             home-manager.users.mostlyk = { ... }: {
               imports = [
                 ./home-manager/home.nix
@@ -79,7 +79,8 @@
         ];
         shellHook = ''
           echo "my dots dev shell :3 wohohohohoh WELCOMEEE - run 'deadnix .' or 'statix check .'"
-          exec zsh
+          # Only for an interactive `nix develop`, so `nix develop -c <command>` still runs the command.
+          [[ $- == *i* ]] && exec zsh
         '';
       };
 

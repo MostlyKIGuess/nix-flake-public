@@ -1,8 +1,8 @@
-{ mostlyk-zed, ... }:
+{ inputs, ... }:
 {
   programs.zed-editor = {
     enable = true;
-    package = mostlyk-zed.packages.x86_64-linux.default;
+    package = inputs.mostlyk-zed.packages.x86_64-linux.default;
     extensions = [ "one-dark-darkened" ];
 
     userSettings = {

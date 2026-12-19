@@ -16,10 +16,14 @@ zsh_custom_directory="$HOME/.zsh_custom"
 [[ -r "$zsh_custom_directory/themes/powerlevel10k/powerlevel10k.zsh-theme" ]] &&
   source "$zsh_custom_directory/themes/powerlevel10k/powerlevel10k.zsh-theme"
 
-autoload -Uz compinit
-# -i skips insecure directories instead of asking a [y/n] question that the
-# instant prompt cannot answer.
-compinit -i -d "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
+# Home Manager runs compinit before this file on NixOS (compdef then exists),
+# so this only runs on servers set up by server-setup.sh.
+if (( ! $+functions[compdef] )); then
+  autoload -Uz compinit
+  # -i skips insecure directories instead of asking a [y/n] question that the
+  # instant prompt cannot answer.
+  compinit -i -d "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
+fi
 
 [[ -r "$zsh_custom_directory/plugins/fzf-tab/fzf-tab.plugin.zsh" ]] &&
   source "$zsh_custom_directory/plugins/fzf-tab/fzf-tab.plugin.zsh"
