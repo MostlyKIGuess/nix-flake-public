@@ -74,6 +74,7 @@
     claude-code
     opencode
     codex
+    antigravity-cli
     inputs.herdr.packages.x86_64-linux.default
 
     # System / desktop
