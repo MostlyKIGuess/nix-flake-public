@@ -63,6 +63,7 @@
   programs.nix-ld = {
     enable = true;
     package = pkgs.nix-ld;
+    libraries = [ pkgs.alsa-lib ];
   };
 
   environment.variables.EDITOR = "nvim";
