@@ -53,6 +53,13 @@ jobs:
       - name: Build both hosts
         run: nix build --no-link --print-build-logs .#checks.x86_64-linux.bunny .#checks.x86_64-linux.og
 
+      # local-ai builds its own openvino-genai, and as a service it is not in the package lists above.
+      - name: Push openvino-genai
+        shell: bash
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        run: nix path-info -r .#checks.x86_64-linux.bunny | grep -E 'openvino-genai-[0-9]' | cachix push mostlyk
+
       - name: Commit flake.lock
         run: |
           git config user.name "github-actions"
