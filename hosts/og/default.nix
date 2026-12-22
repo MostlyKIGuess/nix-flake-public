@@ -3,7 +3,7 @@
 # Both hosts set networking.hostName = "mostlyk", so hostname-based resolution
 # is ambiguous. Rebuild with an explicit host:
 #   nh os switch /home/mostlyk/.dotfiles -H og
-{ inputs, ... }:
+{ ... }:
 {
   imports = [
     ./hardware-configuration.nix

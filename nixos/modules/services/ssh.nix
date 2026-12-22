@@ -8,6 +8,9 @@
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
     };
-    openFirewall = true;
+    openFirewall = false;
   };
+
+  # Reachable over Tailscale only.
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
 }

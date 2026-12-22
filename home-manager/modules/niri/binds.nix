@@ -13,7 +13,6 @@ in
     "Mod+E".action = spawn [ "nautilus" ];
 
     "Mod+Q".action = close-window;
-    "Mod+Shift+R".action = spawn [ "niri" "msg" "reload" ];
     "Mod+W".action = toggle-window-floating;
     "Alt+Return".action = fullscreen-window;
 

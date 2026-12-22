@@ -37,8 +37,6 @@
 
   home.packages = with pkgs; [
     playerctl
-    bc
-    jq
     brightnessctl
     rofi
     libnotify
