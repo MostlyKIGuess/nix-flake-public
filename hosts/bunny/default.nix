@@ -18,6 +18,9 @@
 
   boot.zswap.enable = true;
 
+  # The WD SN5000S stops answering for about a minute at times. Deep sleep is the suspect.
+  boot.kernelParams = [ "nvme_core.default_ps_max_latency_us=0" ];
+
   networking.networkmanager.connectionConfig = {
     "ipv4.dhcp-send-hostname" = false;
     "ipv6.dhcp-send-hostname" = false;
