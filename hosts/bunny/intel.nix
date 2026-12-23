@@ -15,4 +15,11 @@
   environment.systemPackages = with pkgs; [
     intel-gpu-tools # intel_gpu_top
   ];
+
+  specialisation.xe.configuration = {
+    boot.kernelParams = [ "i915.force_probe=!7d51" "xe.force_probe=7d51" ];
+    # Mesa on xe gives small shared buffers a size below stride * height when compression is on,
+    # and niri closes noctalia for it.
+    home-manager.users.mostlyk.systemd.user.services.noctalia.Service.Environment = [ "INTEL_DEBUG=noccs" ];
+  };
 }
