@@ -40,7 +40,6 @@
     obs-studio
     spotify
     pavucontrol
-    image-roll
 
     # Productivity / notes
     obsidian
