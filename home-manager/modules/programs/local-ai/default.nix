@@ -44,6 +44,10 @@ lib.mkIf (host == "bunny") {
         "LOCAL_AI_HTML=${app}/index.html"
         "LOCAL_AI_PORT=${port}"
         "LOCAL_AI_FFMPEG=${pkgs.ffmpeg-headless}/bin/ffmpeg"
+        # Git starts git-crypt by its name to encrypt the journal, and ssh to push it.
+        "PATH=${lib.makeBinPath [ pkgs.git pkgs.git-crypt pkgs.openssh ]}"
+        # Nobody can answer a password question here, so ssh fails right away instead of waiting.
+        "\"GIT_SSH_COMMAND=ssh -o BatchMode=yes -o ConnectTimeout=10\""
         # Like Jellyfin: on every interface, with the firewall open for this port on tailscale0 only
         # (hosts/bunny/default.nix). `tailscale serve --https=443` adds https://bunny.tail5933ee.ts.net.
         "LOCAL_AI_BIND=0.0.0.0"

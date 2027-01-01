@@ -8,6 +8,10 @@ local warp = switch.create({
   is_active = function(result)
     return string.find(result.stdout, "Status update: Connected", 1, true) ~= nil
   end,
+  is_loading = function(result)
+    return string.find(result.stdout, "Status update: Connecting", 1, true) ~= nil
+  end,
+  loading = { glyph = "loader-2", text = "connecting", tooltip = "WARP is connecting, click to stop" },
   on = { glyph = "cloud-lock", tooltip = "WARP connected" },
   off = { glyph = "cloud-off", tooltip = "WARP not connected" },
 })
