@@ -1,0 +1,19 @@
+id          = "mostlyk/switches"
+name        = "Switches"
+version     = "1.0.0"
+plugin_api  = 24
+author      = "mostlyk"
+icon        = "device-laptop"
+description = "Bar buttons that turn something on and off and show its state."
+
+[[widget]]
+id    = "keep-awake"
+entry = "keep-awake.luau"
+
+[[widget]]
+id    = "game-mode"
+entry = "game-mode.luau"
+
+[[widget]]
+id    = "warp"
+entry = "warp.luau"

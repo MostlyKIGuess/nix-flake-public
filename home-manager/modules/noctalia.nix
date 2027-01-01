@@ -120,12 +120,24 @@
         contact_shadow = false;
         shadow = false;
 
-        start = [ "active_window" "clock" "date" "caffeine" "audio_visualizer" ];
+        start = [
+          "active_window"
+          "clock"
+          "date"
+          "caffeine"
+          "keep-awake"
+          "game-mode"
+          "warp"
+          "audio_visualizer"
+        ];
         center = [ "taskbar" ];
         end = [
           "tray"
+          "privacy"
           "notifications"
           "cpu"
+          "memory"
+          "disk"
           "network"
           "bluetooth"
           "volume"
@@ -160,12 +172,29 @@
           type = "clock";
           format = "{:%a, %d %b}";
         };
+        disk = {
+          type = "sysmon";
+          stat = "disk_free";
+          visualization = "none";
+        };
+        game-mode.type = "mostlyk/switches:game-mode";
+        keep-awake.type = "mostlyk/switches:keep-awake";
+        memory = {
+          type = "sysmon";
+          stat = "ram_used";
+          visualization = "none";
+        };
+        privacy = {
+          type = "privacy";
+          hide_inactive = true;
+        };
         taskbar = {
           type = "taskbar";
           group_by_workspace = true;
           scale = 1.1;
           focused_color = "outline_variant";
         };
+        warp.type = "mostlyk/switches:warp";
       };
 
       shell = {
@@ -259,7 +288,18 @@
       desktop_widgets.enabled = false;
       dock.enabled = false;
       hot_corners.enabled = false;
-      plugins.auto_update = "none";
+      plugins = {
+        auto_update = "none";
+        enabled = [ "mostlyk/switches" ];
+        source = [
+          {
+            name = "dotfiles";
+            kind = "path";
+            location = "${./noctalia-plugins}";
+            enabled = true;
+          }
+        ];
+      };
       weather = {
         enabled = false;
         effects = false;
